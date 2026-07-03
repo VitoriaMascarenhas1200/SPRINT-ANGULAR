@@ -1,0 +1,78 @@
+<div class="d-flex vh-100">
+  <!-- Lado esquerdo: imagem do veículo -->
+  <div class="d-none d-md-flex col-md-6 bg-white align-items-center justify-content-center">
+    <img src="http://localhost:3001/img/ranger.png" alt="Ford Ranger" class="img-fluid px-4">
+  </div>
+
+  <!-- Lado direito: formulário de login -->
+  <div class="col-12 col-md-6 d-flex align-items-center justify-content-center bg-white">
+    <div class="w-75" style="max-width: 380px;">
+
+      <div class="text-center mb-3">
+        <img src="http://localhost:3001/img/ford.png" alt="Ford" class="ford-logo">
+      </div>
+
+      <h5 class="text-center text-success fw-semibold mb-4">Boas-vindas</h5>
+
+      <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+
+        <div *ngIf="erro" class="alert alert-danger py-2 small" role="alert">
+          {{ erro }}
+        </div>
+
+        <div class="input-group input-group-sm mb-2">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-person text-secondary"></i>
+          </span>
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            class="form-control border-start-0 border-end-0 py-2"
+            placeholder="Insira seu e-mail"
+            [(ngModel)]="nome"
+            required
+            autocomplete="username">
+          <span class="input-group-text bg-white border-start-0">
+            <i class="bi bi-info-circle text-success"></i>
+          </span>
+        </div>
+
+        <div class="input-group input-group-sm mb-2">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-lock text-secondary"></i>
+          </span>
+          <input
+            id="senha"
+            name="senha"
+            [type]="mostrarSenha ? 'text' : 'password'"
+            class="form-control border-start-0 border-end-0 py-2"
+            placeholder="Insira sua senha"
+            [(ngModel)]="senha"
+            required
+            autocomplete="current-password">
+          <span class="input-group-text bg-white border-start-0 cursor-pointer" (click)="toggleMostrarSenha()">
+            <i class="bi" [class.bi-eye]="!mostrarSenha" [class.bi-eye-slash]="mostrarSenha"></i>
+          </span>
+        </div>
+
+        <div class="d-flex justify-content-end align-items-center gap-2 mb-4 mt-3">
+          <span class="small text-muted">Logar automaticamente</span>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" id="lembrar" name="lembrar" [(ngModel)]="lembrarLogin">
+          </div>
+          <i class="bi bi-info-circle text-secondary small"></i>
+        </div>
+
+        <button type="submit" class="btn btn-secondary w-100 py-2" [disabled]="carregando">
+          <span *ngIf="!carregando">Entrar</span>
+          <span *ngIf="carregando" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        </button>
+
+        <p class="text-center text-muted small mt-3">
+          Dica: usuário <strong>admin</strong> / senha <strong>123456</strong>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>

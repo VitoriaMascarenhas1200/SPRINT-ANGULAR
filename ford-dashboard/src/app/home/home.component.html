@@ -1,0 +1,44 @@
+<div class="position-relative vh-100 overflow-hidden">
+
+  <!-- Botão hambúrguer -->
+  <button class="hamburger-btn position-absolute top-0 start-0 m-3 text-white" (click)="toggleSidebar()" aria-label="Abrir menu">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <!-- Menu lateral -->
+  <div class="app-sidebar" [class.open]="sidebarOpen">
+    <div class="p-3 text-center border-bottom border-light border-opacity-25">
+      <img src="http://localhost:3001/img/ford.png" alt="Ford" style="height: 34px;">
+    </div>
+    <nav class="nav flex-column py-2">
+      <a routerLink="/home" routerLinkActive="active-link" class="nav-link" (click)="sidebarOpen = false">
+        <i class="bi bi-house me-2"></i>Home
+      </a>
+      <a routerLink="/dashboard" routerLinkActive="active-link" class="nav-link" (click)="sidebarOpen = false">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+      </a>
+    </nav>
+    <div class="mt-auto p-2 border-top border-light border-opacity-25">
+      <a href="javascript:void(0)" class="nav-link" (click)="logout()">
+        <i class="bi bi-box-arrow-right me-2"></i>Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- Fundo escurecido ao abrir o menu -->
+  <div class="sidebar-backdrop" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
+
+  <!-- Fundo com imagem do veículo -->
+  <div class="h-100 bg-cover position-relative" [style.background-image]="'url(' + backgroundImg + ')'">
+    <div class="position-absolute top-0 start-0 w-100 h-100 overlay-dark"></div>
+
+    <div class="position-relative d-flex align-items-center h-100 px-5">
+      <div class="card p-4 border-0" style="max-width: 380px; background: rgba(255,255,255,0.9);">
+        <h6 class="text-dark fw-semibold mb-2">Sistema de dados FORD</h6>
+        <p class="text-success mb-0">
+          Seja bem-vindo(a){{ usuarioLogado ? ', ' + usuarioLogado.nome : '' }}!
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
